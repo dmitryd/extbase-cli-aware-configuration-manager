@@ -5,8 +5,8 @@
 	"type": "typo3-cms-extension",
 	"require": {
 		"php": "^8.3",
-		"typo3/cms-core": "^13.4",
-		"typo3/cms-extbase": "^13.4"
+		"typo3/cms-core": "^13.4 || ^v14.3",
+		"typo3/cms-extbase": "^13.4 || ^v14.3"
 	},
     "autoload": {
         "psr-4": {
@@ -17,6 +17,10 @@
         {
             "name": "Felix Althaus",
 			"email": "felix.althaus@undkonsorten.com"
+		},
+		{
+			"name": "Eike Starkmann",
+			"email": "eike.starkmanns@undkonsorten.com"
 		}
     ],
 	"extra": {
