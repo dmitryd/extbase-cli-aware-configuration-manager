@@ -22,6 +22,7 @@ class CliAwareConfigurationManager extends ConfigurationManager
         );
     }
 
+    #[\Override]
     public function getConfiguration(
         string $configurationType,
         ?string $extensionName = null,

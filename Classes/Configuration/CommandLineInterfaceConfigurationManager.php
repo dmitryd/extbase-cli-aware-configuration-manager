@@ -166,7 +166,7 @@ final readonly class CommandLineInterfaceConfigurationManager
                 // Keep null / NullSite when no site could be determined for whatever reason.
             }
         }
-        if ($site === null) {
+        if (!$site instanceof Site) {
             // If still no site object, have NullSite (usually pid 0).
             $site = new NullSite();
         }
@@ -198,7 +198,7 @@ final readonly class CommandLineInterfaceConfigurationManager
         }
 
         $sets = $site instanceof Site ? $this->setRegistry->getSets(...$site->getSets()) : [];
-        if (empty($sysTemplateRows) && $sets === []) {
+        if ($sysTemplateRows === [] && $sets === []) {
             // If there is no page (pid 0 only), or if the first 'is_siteroot' site has no sys_template record or assigned site sets,
             // then we "fake" a sys_template row: This triggers inclusion of 'global' and 'extension static' TypoScript.
             $sysTemplateRows[] = $sysTemplateFakeRow;
@@ -207,7 +207,7 @@ final readonly class CommandLineInterfaceConfigurationManager
         $expressionMatcherVariables = [
 //            'request' => $request,
             'pageId' => $currentPageId,
-            'page' => !empty($rootLine) ? $rootLine[array_key_first($rootLine)] : [],
+            'page' => empty($rootLine) ? [] : $rootLine[array_key_first($rootLine)],
             'fullRootLine' => $rootLine,
             'site' => $site,
         ];
